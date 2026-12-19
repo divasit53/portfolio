@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio · Short-form ad editor</title>
+<meta name="description" content="Portfolio of a short-form ad editor and AI video creator: AI-animated stories, UGC, mascot and street-format ads for DTC brands.">
+<meta property="og:title" content="Short-form ad editor & AI video creator">
+<meta property="og:description" content="Scroll-stopping ads for DTC brands. Now showing: the reel.">
+<meta property="og:image" content="posters/glow-up-hook-2.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e1433">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e1433'/><path d='M12 9v14l11-7z' fill='%23f4efe4'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="content.js"></script>
+<script src="edit.js"></script>
+<style>
+  :root { color-scheme:dark; --navy:#0e1433; --ivory:#f4efe4; --mut:#a3a8c3; --red:#e0323f; --line:rgba(244,239,228,.14); }
+  * { box-sizing:border-box; margin:0; padding:0; min-width:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--navy); color:var(--ivory); font:17px/1.6 Manrope, system-ui, sans-serif; overflow-x:clip; }
+  a { color:inherit; } button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+  :focus-visible { outline:2px solid var(--red); outline-offset:3px; }
+  .serif { font-family:"Bodoni Moda", Georgia, serif; }
+  .band { padding:clamp(56px,8vw,120px) max(5vw,16px); }
+  .inner { max-width:1240px; margin:0 auto; }
+
+  /* hero: fits exactly one screen, strip included */
+  .hero { position:relative; height:100vh; height:100svh; min-height:640px; display:grid; grid-template-rows:auto minmax(0,1fr) auto; overflow:hidden; isolation:isolate; }
+  .bg { position:absolute; inset:-80px; z-index:-2; background-size:cover; background-position:center; filter:blur(60px) saturate(1.4); opacity:.6; }
+  .hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg, var(--navy) 15%, rgba(14,20,51,.5) 60%, rgba(14,20,51,.75)), linear-gradient(transparent 65%, var(--navy)); }
+  .top { display:flex; justify-content:space-between; align-items:center; padding:22px max(5vw,16px); }
+  .top .nm { font-family:"Bodoni Moda", Georgia, serif; font-size:24px; font-style:italic; text-decoration:none; }
+  .top nav { display:flex; gap:28px; font-size:15px; }
+  .top nav a { text-decoration:none; opacity:.8; } .top nav a:hover { opacity:1; }
+  .stage { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(32px,6vw,96px); align-items:center; padding:0 max(5vw,16px); max-width:1340px; margin:0 auto; width:100%; min-height:0; }
+  .now { display:inline-flex; align-items:center; gap:10px; font-size:14px; color:var(--mut); }
+  .now i { width:8px; height:8px; border-radius:50%; background:var(--red); animation:pulse 1.6s infinite; }
+  @keyframes pulse { 50% { opacity:.25; } }
+  .stage h1 { font-size:clamp(44px,6.4vw,104px); line-height:.98; font-weight:500; margin:16px 0 20px; letter-spacing:-.02em; }
+  .stage h1 em { font-style:italic; }
+  .stage p { max-width:480px; color:#d5d6e2; font-size:18px; }
+  .facts { display:flex; gap:32px; margin-top:24px; font-size:14px; color:var(--mut); flex-wrap:wrap; }
+  .facts b { display:block; color:var(--ivory); font-weight:600; font-size:16px; }
+  .acts { display:flex; gap:12px; margin-top:32px; flex-wrap:wrap; }
+  .play { display:inline-flex; align-items:center; gap:12px; background:var(--ivory); color:var(--navy); padding:14px 26px; border-radius:999px; font-weight:700; min-height:48px; text-decoration:none; }
+  .play:hover { background:#fff; }
+  .play svg { width:16px; height:16px; fill:currentColor; }
+  .ghost { display:inline-flex; align-items:center; border:1px solid var(--line); padding:14px 24px; border-radius:999px; text-decoration:none; font-weight:600; min-height:48px; }
+  .ghost:hover { border-color:var(--ivory); }
+
+  .player { position:relative; height:100%; max-height:760px; aspect-ratio:9/16; border-radius:14px; overflow:hidden; box-shadow:0 60px 120px -30px rgba(0,0,0,.8), 0 0 0 1px var(--line); background:#000; padding:0; }
+  .player video { width:100%; height:100%; object-fit:cover; display:block; cursor:pointer; }
+  .player .bar { position:absolute; left:0; right:0; bottom:0; height:3px; background:rgba(255,255,255,.2); }
+  .player .bar i { display:block; height:100%; width:0; background:var(--red); }
+  .player .hint { position:absolute; top:14px; left:50%; translate:-50% 0; display:flex; gap:8px; align-items:center; background:rgba(14,20,51,.7); backdrop-filter:blur(8px); padding:7px 14px; border-radius:999px; font-size:13px; font-weight:600; white-space:nowrap; transition:opacity .25s; pointer-events:none; }
+  .player .hint svg { width:14px; height:14px; fill:currentColor; }
+  .player.loud .hint { opacity:0; }
+  .player .spin { position:absolute; inset:0; margin:auto; width:34px; height:34px; border-radius:50%; border:3px solid rgba(255,255,255,.2); border-top-color:#fff; animation:sp .8s linear infinite; display:none; }
+  .player.wait .spin { display:block; }
+  @keyframes sp { to { rotate:360deg; } }
+
+  .strip { display:flex; gap:14px; overflow-x:auto; padding:22px max(5vw,16px) 26px; scrollbar-width:none; }
+  .strip::-webkit-scrollbar { display:none; }
+  .strip button { flex:none; width:clamp(72px,7vw,96px); text-align:left; opacity:.55; transition:opacity .2s, transform .2s; }
+  .strip button:hover { opacity:.9; } .strip button.on { opacity:1; transform:translateY(-4px); }
+  .strip img { width:100%; aspect-ratio:9/12; object-fit:cover; border-radius:8px; display:block; background:#000; }
+  .strip button.on img { box-shadow:0 0 0 2px var(--ivory); }
+  .strip span { display:block; font-size:12px; margin-top:6px; line-height:1.3; }
+
+  /* programme */
+  .head { display:flex; justify-content:space-between; align-items:end; flex-wrap:wrap; gap:16px; margin-bottom:40px; }
+  h2 { font-size:clamp(40px,5vw,72px); font-weight:500; line-height:1.02; letter-spacing:-.02em; }
+  h2 em { font-style:italic; }
+  .head p { color:var(--mut); max-width:360px; }
+  .prog { border-top:1px solid var(--line); }
+  .show { display:grid; grid-template-columns:80px minmax(0,2fr) minmax(0,1fr) 120px 140px; gap:24px; align-items:center; padding:20px 0; border-bottom:1px solid var(--line); }
+  .show img { width:80px; aspect-ratio:4/5; object-fit:cover; border-radius:6px; }
+  .show h3 { font-family:"Bodoni Moda", Georgia, serif; font-weight:500; font-size:clamp(24px,2.6vw,34px); line-height:1.1; }
+  .show .sub { color:var(--mut); font-size:15px; margin-top:4px; }
+  .show .k { font-size:14px; color:var(--mut); } .show .k b { display:block; color:var(--ivory); font-weight:600; }
+  .show button { border:1px solid var(--line); border-radius:999px; padding:12px 18px; font-weight:600; font-size:15px; min-height:44px; }
+  .show button:hover { background:var(--ivory); color:var(--navy); }
+
+  /* motion graphics */
+  .mg { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr)); gap:28px; align-items:start; grid-auto-flow:dense; }
+  /* a phone-shaped piece fills the height of two rows of wide ones */
+  .mg-card.tall { grid-row:span 2; align-self:stretch; display:flex; flex-direction:column; }
+  .mg-card.tall .mg-frame { aspect-ratio:auto !important; flex:1 1 0; min-height:360px; }
+  .mg-card.tall video { object-fit:contain; }
+  @media (max-width:760px) {
+    .mg-card.tall { grid-row:auto; display:block; }
+    .mg-card.tall .mg-frame { aspect-ratio:9/16 !important; flex:none; max-width:380px; min-height:0; }
+  }
+  .mg-card { text-align:left; display:block; width:100%; }
+  .mg-frame { position:relative; border-radius:14px; overflow:hidden; background:#060a1f; box-shadow:0 0 0 1px var(--line); aspect-ratio:16/9; }
+  .mg-frame video { width:100%; height:100%; object-fit:cover; display:block; }
+  .mg-card .badge { position:absolute; top:12px; left:12px; display:flex; gap:8px; align-items:center; background:rgba(14,20,51,.7); backdrop-filter:blur(8px); padding:6px 12px; border-radius:999px; font-size:12px; font-weight:600; transition:opacity .25s; pointer-events:none; }
+  .mg-card .badge svg { width:13px; height:13px; fill:currentColor; }
+  .mg-card.loud .badge { opacity:0; }
+  .mg-card.loud .mg-frame { box-shadow:0 0 0 2px var(--red); }
+  .mg-card h3 { font-family:"Bodoni Moda", Georgia, serif; font-weight:500; font-size:26px; line-height:1.15; margin-top:16px; }
+  .mg-card .sub { color:var(--mut); font-size:15px; margin-top:4px; }
+  .mg-card p { color:#d5d6e2; font-size:15px; margin-top:8px; }
+  .mg-card .meta { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .mg-card .meta span { font-size:12px; font-weight:600; border:1px solid var(--line); border-radius:999px; padding:3px 10px; color:var(--ivory); }
+  /* programme: phone-shaped ads, four across on a laptop */
+  .mg.ai { grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr)); gap:32px 24px; }
+  .mg.ai .mg-card h3 { font-size:22px; }
+  .mg.ai .mg-card p { font-size:14px; }
+  @media (max-width:560px) { .mg.ai { grid-template-columns:1fr 1fr; gap:24px 14px; } .mg.ai .mg-card p { display:none; } .mg.ai .mg-card h3 { font-size:18px; } }
+  .mg-empty .mg-frame { display:grid; place-items:center; background:transparent; box-shadow:none; border:1.5px dashed var(--line); color:var(--mut); font-size:15px; }
+
+  /* about */
+  .about { background:var(--ivory); color:var(--navy); }
+  .about .grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(32px,6vw,96px); }
+  .about h2 { font-size:clamp(36px,4.4vw,64px); }
+  .about h2 em { color:var(--red); }
+  .about .lead { font-size:19px; margin-top:24px; max-width:520px; color:#3a3f5c; }
+  .svcs { display:grid; grid-template-columns:1fr 1fr; gap:36px 32px; align-content:start; }
+  .svcs div { border-top:2px solid var(--navy); padding-top:16px; }
+  .svcs b { font-family:"Bodoni Moda", Georgia, serif; font-size:24px; font-weight:600; display:block; line-height:1.15; }
+  .svcs p { font-size:15px; color:#4a4f6c; margin-top:8px; }
+
+  /* edit suite */
+  .mono { font-family:"JetBrains Mono", ui-monospace, monospace; }
+  kbd { font:500 11px "JetBrains Mono", monospace; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; color:var(--ivory); margin:0 1px; }
+  .suite { border:1px solid var(--line); border-radius:16px; background:#0a0f27; overflow:hidden; box-shadow:0 40px 100px -40px #000; }
+  .s-tabs { display:flex; align-items:stretch; border-bottom:1px solid var(--line); overflow-x:auto; }
+  .s-tabs button { padding:14px 22px; display:flex; gap:12px; align-items:center; font-weight:600; font-size:15px; color:var(--mut); border-right:1px solid var(--line); border-top:2px solid transparent; white-space:nowrap; }
+  .s-tabs button span { font:400 13px "JetBrains Mono", monospace; }
+  .s-tabs button.on { color:var(--ivory); background:#141b40; border-top-color:var(--red); }
+  .s-keys { margin-left:auto; align-self:center; padding:0 18px; font-size:12px; color:var(--mut); white-space:nowrap; }
+  .s-body { display:grid; grid-template-columns:minmax(260px,320px) minmax(0,1fr); }
+  .s-label { font-size:12px; color:var(--mut); margin-bottom:12px; }
+  .s-prog { padding:18px; border-right:1px solid var(--line); }
+  .s-screen { aspect-ratio:9/16; border-radius:10px; overflow:hidden; background:#000; }
+  .suite.wide .s-body { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); }
+  .suite.wide .s-screen { aspect-ratio:16/9; }
+  .suite.wide .s-screen video { object-fit:contain; }
+  .s-screen video { width:100%; height:100%; object-fit:cover; display:block; cursor:pointer; }
+  .s-ctl { display:flex; align-items:center; gap:8px; margin-top:12px; }
+  .s-ctl button { width:40px; height:40px; border-radius:8px; border:1px solid var(--line); display:grid; place-items:center; flex:none; }
+  .s-ctl button:hover { border-color:var(--ivory); }
+  .s-ctl svg { width:16px; height:16px; fill:currentColor; }
+  #s-play { background:var(--ivory); color:var(--navy); border-color:var(--ivory); }
+  .s-tc { color:var(--red); font-size:14px; flex:1; text-align:center; }
+  .s-insp { padding:18px 26px; display:flex; flex-direction:column; min-width:0; }
+  .s-row { display:grid; grid-template-columns:96px minmax(0,1fr); gap:16px; align-items:baseline; padding:13px 0; border-bottom:1px solid var(--line); }
+  .s-row > span, .s-notes > span { font-size:12px; color:var(--mut); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chips i { font-style:normal; font-size:13px; border:1px solid var(--line); border-radius:999px; padding:3px 11px; }
+  .s-beat { font-size:28px; font-weight:600; font-style:italic; color:var(--ivory); line-height:1.1; }
+  .s-range { font-size:13px; color:var(--mut); margin-left:6px; white-space:nowrap; }
+  .s-air { font-size:19px; line-height:1.45; min-height:2.9em; }
+  .s-notes { padding-top:16px; }
+  .s-notes ul { list-style:none; margin-top:10px; }
+  .s-notes li { position:relative; padding-left:22px; margin-bottom:10px; color:#d5d6e2; font-size:16px; }
+  .s-notes li::before { content:""; position:absolute; left:2px; top:.55em; width:8px; height:8px; border:1.5px solid var(--red); rotate:45deg; }
+  .s-stats { margin-top:auto; padding-top:16px; font-size:12px; color:var(--mut); }
+  .s-tl { border-top:1px solid var(--line); overflow-x:auto; }
+  .s-tlin { display:grid; grid-template-columns:56px minmax(0,1fr); min-width:820px; }
+  .s-heads { display:grid; grid-template-rows:24px 28px 58px 16px 50px; border-right:1px solid var(--line); font-size:11px; color:var(--mut); }
+  .s-heads div { display:flex; align-items:center; padding-left:10px; border-bottom:1px solid var(--line); }
+  .s-lanes { position:relative; display:grid; grid-template-rows:24px 28px 58px 16px 50px; cursor:pointer; touch-action:pan-y; user-select:none; }
+  .s-lane, .s-ruler { position:relative; border-bottom:1px solid var(--line); overflow:hidden; }
+  .s-ruler span { position:absolute; top:0; bottom:0; border-left:1px solid var(--line); padding:4px 0 0 4px; font-size:10px; color:var(--mut); }
+  .s-lane > * { position:absolute; top:3px; bottom:3px; }
+  #s-beats b { font:500 11px "JetBrains Mono", monospace; padding:4px 8px; border-radius:3px; background:rgba(244,239,228,.07); border:1px solid var(--line); color:var(--mut); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #s-beats b.on { background:var(--ivory); color:var(--navy); border-color:var(--ivory); }
+  #s-v1 i { background-size:cover; background-position:center; border-radius:3px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.6); opacity:.75; }
+  #s-v1 i.on { opacity:1; box-shadow:inset 0 0 0 2px var(--ivory); }
+  #s-cc i { top:4px; bottom:4px; border-radius:2px; background:rgba(244,239,228,.25); }
+  #s-cc i.on { background:var(--red); }
+  #s-wave { position:absolute; inset:0; width:100%; height:100%; top:0; bottom:0; }
+  .s-ph { position:absolute; top:0; bottom:0; width:2px; background:var(--red); pointer-events:none; z-index:2; }
+  .s-ph::before { content:""; position:absolute; top:0; left:-5px; border:6px solid transparent; border-top:9px solid var(--red); }
+
+  /* toolkit */
+  .tk { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:40px 32px; }
+  .tk h3 { font-size:15px; font-weight:600; color:var(--mut); padding-bottom:14px; margin-bottom:16px; border-bottom:1px solid var(--line); }
+  .tk .chips { gap:8px; }
+  .tk .chips i { font-size:15px; padding:8px 15px; background:rgba(244,239,228,.05); }
+  .tk .chips i:hover { border-color:var(--ivory); }
+
+  .contact { text-align:center; }
+  .contact h2 { font-size:clamp(48px,8vw,128px); }
+  .contact p { color:var(--mut); margin-top:20px; }
+  .contact .play { margin-top:36px; word-break:break-all; }
+  footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:24px max(5vw,16px); border-top:1px solid var(--line); color:var(--mut); font-size:14px; }
+  footer nav { display:flex; gap:20px; flex-wrap:wrap; }
+  footer a { text-decoration:none; } footer a:hover { color:var(--ivory); }
+
+  @media (max-width:900px) {
+    .hero { height:auto; min-height:0; display:block; }
+    .top nav { display:none; }
+    .stage { grid-template-columns:1fr; padding-bottom:8px; }
+    .stage > div:first-child { order:2; }
+    .player { height:auto; width:min(100%, 420px); margin:0 auto; max-height:none; }
+    .show { grid-template-columns:64px minmax(0,1fr); } .show img { width:64px; } .show .k { display:none; } .show button { grid-column:2; justify-self:start; }
+    .about .grid, .svcs { grid-template-columns:1fr; }
+    .s-body { grid-template-columns:1fr; } .s-prog { border-right:0; border-bottom:1px solid var(--line); }
+    .s-screen { width:min(100%,340px); margin:0 auto; } .s-ctl { justify-content:center; }
+    .suite.wide .s-body { grid-template-columns:1fr; } .suite.wide .s-screen { width:100%; }
+    .s-keys { display:none; } .s-insp { padding:18px; } .s-row { grid-template-columns:70px minmax(0,1fr); }
+    .tk { grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:560px) { .tk { grid-template-columns:1fr; } }
+  @media (max-height:760px) and (min-width:901px) { .stage p { display:none; } .stage h1 { font-size:clamp(40px,5.4vw,80px); } }
+  @media (prefers-reduced-motion:reduce) { .now i, .spin { animation:none; } html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="bg" id="bg"></div>
+  <div class="top"><a class="nm" id="nm" href="#top"></a><nav><a href="#programme">Programme</a><a href="#motion">Motion graphics</a><a href="#edit">In the edit</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a></nav></div>
+  <div class="stage">
+    <div>
+      <span class="now"><i></i>Now showing</span>
+      <h1 class="serif" id="ft"></h1>
+      <p id="fb"></p>
+      <div class="facts" id="ff"></div>
+      <div class="acts"><button class="play" id="snd"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Watch with sound</span></button><a class="ghost" href="#programme">Full programme</a></div>
+    </div>
+    <div class="player" id="pl">
+      <video id="fv" muted autoplay playsinline preload="auto"></video>
+      <div class="hint"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>Tap for sound</div>
+      <div class="spin"></div><div class="bar"><i id="prog-bar"></i></div>
+    </div>
+  </div>
+  <div class="strip" id="strip"></div>
+</header>
+
+<section class="band" id="programme"><div class="inner">
+  <div class="head"><h2 class="serif">AiVideo</em></h2><p id="progtxt"></p></div>
+  <div class="mg ai" id="prog"></div>
+</div></section>
+
+<section class="band" id="motion"><div class="inner">
+  <div class="head"><h2 class="serif">Motion <em>graphics</em></h2><p>Animated type, logo stings and designed motion. Click a piece to hear it.</p></div>
+  <div class="mg" id="mg"></div>
+</div></section>
+
+<section class="band" id="edit"><div class="inner">
+  <div class="head"><h2 class="serif">Inside <em>the cut</em></h2><p>Two edits opened up: a UGC ad and a motion-graphics YouTube edit. Every shot, caption line and story beat sits where it does in the final video, with notes on what each beat does. Drag the timeline to scrub.</p></div>
+  <div class="suite">
+    <div class="s-tabs" id="s-tabs"><span class="s-keys mono"><kbd>Space</kbd> play · <kbd>J</kbd><kbd>L</kbd> skip · <kbd>←</kbd><kbd>→</kbd> frame · <kbd>M</kbd> next beat</span></div>
+    <div class="s-body">
+      <div class="s-prog">
+        <div class="s-label mono">Program</div>
+        <div class="s-screen"><video id="sv" muted playsinline preload="metadata"></video></div>
+        <div class="s-ctl">
+          <button id="s-prev" aria-label="Previous beat"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+          <button id="s-play" aria-label="Play or pause"><svg viewBox="0 0 24 24" id="s-pi"><path d="M8 5v14l11-7z"/></svg></button>
+          <button id="s-next" aria-label="Next beat"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+          <span class="s-tc mono" id="s-tc">00:00:00:00</span>
+          <button id="s-snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg></button>
+        </div>
+      </div>
+      <div class="s-insp">
+        <div class="s-label mono">Inspector</div>
+        <div class="s-row"><span class="mono">Brief</span><div class="chips" id="s-brief"></div></div>
+        <div class="s-row"><span class="mono">Shots</span><div id="s-shots"></div></div>
+        <div class="s-row"><span class="mono">Beat</span><div><b class="s-beat serif" id="s-beat"></b> <span class="mono s-range" id="s-range"></span></div></div>
+        <div class="s-row"><span class="mono">On air</span><div class="s-air" id="s-air"></div></div>
+        <div class="s-notes"><span class="mono">What this beat does</span><ul id="s-notes"></ul></div>
+        <div class="s-stats mono" id="s-stats"></div>
+      </div>
+    </div>
+    <div class="s-tl"><div class="s-tlin">
+      <div class="s-heads mono"><div></div><div>Beats</div><div>V1</div><div>CC</div><div>A1</div></div>
+      <div class="s-lanes" id="s-lanes">
+        <div class="s-ruler mono" id="s-ruler"></div>
+        <div class="s-lane" id="s-beats"></div>
+        <div class="s-lane" id="s-v1"></div>
+        <div class="s-lane" id="s-cc"></div>
+        <div class="s-lane" id="s-a1"><canvas id="s-wave"></canvas></div>
+        <div class="s-ph" id="s-ph"></div>
+      </div>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="band about" id="about"><div class="inner grid">
+  <div><h2 class="serif">Small screens,<br><em>big stories.</em></h2><p class="lead" id="lead"></p></div>
+  <div class="svcs" id="svcs"></div>
+</div></section>
+
+<section class="band" id="toolkit"><div class="inner">
+  <div class="head"><h2 class="serif">The <em>toolkit</em></h2><p id="tk-sub"></p></div>
+  <div class="tk" id="tk"></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="inner">
+  <h2 class="serif">Your product,<br><em>premiering soon.</em></h2>
+  <p>Send a brief, a product link or just an idea.</p>
+  <a class="play" id="mail"></a>
+</div></section>
+<footer><span id="copy"></span><nav id="soc"></nav></footer>
+
+<script>
+{
+const S = window.SITE;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const img = p => `posters/${p.video}.jpg`, src = p => `videos/${p.video}.mp4`;
+const runtime = d => { const [m, s] = d.split(":").map(Number); return m ? `${m} min ${s} s` : `${s} s`; };
+const list = S.projects, types = new Set(list.map(p => p.type));
+
+// text
+$("nm").textContent = S.name;
+$("lead").textContent = S.intro;
+$("progtxt").textContent = `${list.length} short films in ${types.size} formats. Each one is cut for the phone and built around its first three seconds.`;
+$("svcs").innerHTML = S.services.map(s => `<div><b>${esc(s.title)}</b><p>${esc(s.text)}</p></div>`).join("");
+$("mail").textContent = S.email; $("mail").href = "mailto:" + S.email;
+$("copy").textContent = `© ${new Date().getFullYear()} ${S.name}`;
+$("soc").innerHTML = S.socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join("");
+
+$("strip").innerHTML = list.map((p, i) => `<button data-i="${i}"><img src="${img(p)}" alt="" loading="lazy"><span>${esc(p.title)}</span></button>`).join("");
+// video cards, shared by the programme and motion graphics sections
+const SPK = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
+const ratio = a => (/^\d+:\d+$/.test(a || "") ? a.replace(":", "/") : "16/9");
+const card = ({ video, poster, shape, title, sub, meta, blurb, tall }) => `
+  <button class="mg-card${tall ? " tall" : ""}">
+    <div class="mg-frame" style="aspect-ratio:${ratio(shape)}">
+      <video muted loop playsinline preload="metadata" src="${video}"${poster ? ` poster="${poster}"` : ""}></video>
+      <span class="badge">${SPK}Tap for sound</span>
+    </div>
+    <h3>${esc(title)}</h3>
+    ${sub ? `<div class="sub">${esc(sub)}</div>` : ""}
+    ${meta ? `<div class="meta">${meta}</div>` : ""}
+    ${blurb ? `<p>${esc(blurb)}</p>` : ""}
+  </button>`;
+$("prog").innerHTML = list.map(p => card({
+  video: src(p), poster: img(p), shape: "9:16", title: p.title, sub: `${p.type} · ${p.brand}`,
+  meta: `<span>${esc(p.version)}</span><span>${runtime(p.duration)}</span>`, blurb: p.blurb })).join("");
+
+// featured player
+const fv = $("fv"), pl = $("pl"); let cur = 0;
+function feature(i) {
+  cur = (i + list.length) % list.length; const p = list[cur];
+  fv.src = src(p); fv.poster = img(p); fv.play().catch(() => {});
+  $("bg").style.backgroundImage = `url("${img(p)}")`;
+  $("ft").innerHTML = esc(p.title).replace(/^(\S+)/, "<em>$1</em>");
+  $("fb").textContent = p.blurb;
+  $("ff").innerHTML = [["Format", p.type], ["Runtime", runtime(p.duration)], ["Version", p.version]].map(([a, b]) => `<div>${a}<b>${esc(b)}</b></div>`).join("");
+  $("strip").querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === cur));
+  const b = $("strip").children[cur]; $("strip").scrollTo({ left: b.offsetLeft - 40, behavior: "smooth" });
+  ui();
+}
+function ui() {
+  pl.classList.toggle("loud", !fv.muted);
+  $("snd").querySelector("span").textContent = fv.muted ? "Watch with sound" : fv.paused ? "Play" : "Pause";
+  $("snd").querySelector("svg").innerHTML = !fv.muted && !fv.paused ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
+}
+function withSound(restart) {
+  fv.muted = false; if (restart) fv.currentTime = 0; fv.play().catch(() => {}); ui();
+}
+$("snd").onclick = () => fv.muted ? withSound(true) : (fv.paused ? fv.play() : fv.pause());
+fv.onclick = () => fv.muted ? withSound(false) : (fv.paused ? fv.play() : fv.pause());
+fv.onplay = fv.onpause = ui;
+fv.ontimeupdate = () => $("prog-bar").style.width = (fv.duration ? fv.currentTime / fv.duration * 100 : 0) + "%";
+fv.onended = () => fv.muted ? (fv.currentTime = 0, fv.play()) : feature(cur + 1); // muted preview loops; with sound it moves on
+fv.onwaiting = () => pl.classList.add("wait");
+fv.onplaying = fv.oncanplay = () => pl.classList.remove("wait");
+$("strip").onclick = e => { const b = e.target.closest("button"); if (b) feature(+b.dataset.i); };
+addEventListener("keydown", e => {
+  if (e.target.closest?.("input, textarea") || e.metaKey || e.ctrlKey || scrollY > innerHeight / 2) return;
+  if (e.key === "ArrowRight") feature(cur + 1); else if (e.key === "ArrowLeft") feature(cur - 1);
+  else if (e.key.toLowerCase() === "m") fv.muted ? withSound(false) : (fv.muted = true, ui());
+});
+feature(0);
+
+// pause the hero film while it is off screen
+const heroObs = new IntersectionObserver(([e]) => e.isIntersecting ? fv.play().catch(() => {}) : fv.pause(), { threshold: .2 });
+heroObs.observe($("top"));
+
+// ── motion graphics ──
+const MG = S.motion || [];
+$("mg").innerHTML = MG.length ? MG.map(m => card({
+  video: `videos/motion/${encodeURIComponent(m.video)}.mp4`,
+  poster: m.poster ? `posters/motion/${encodeURIComponent(m.video)}.jpg` : "",
+  shape: m.shape, tall: /^(9:16|4:5|3:4)$/.test(m.shape || ""), title: m.title,
+  sub: [m.type, m.brand].filter(Boolean).join(" · "), blurb: m.blurb })).join("")
+  : [1, 2, 3].map(() => `<div class="mg-card mg-empty"><div class="mg-frame">New motion piece coming soon</div></div>`).join("");
+
+// every card video: plays silently while on screen; a click turns its sound on (one at a time)
+const cardVids = [...document.querySelectorAll(".mg-card video")];
+const cardObs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .4 });
+cardVids.forEach(v => cardObs.observe(v));
+const muteCards = () => cardVids.forEach(o => { o.muted = true; o.closest(".mg-card").classList.remove("loud"); });
+document.querySelectorAll(".mg").forEach(g => g.onclick = e => {
+  const c = e.target.closest(".mg-card"), v = c?.querySelector("video"); if (!v) return;
+  const loud = v.muted; muteCards();
+  if (loud) { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); c.classList.add("loud"); fv.muted = true; ui(); sv.muted = true; }
+});
+fv.addEventListener("volumechange", () => !fv.muted && muteCards());
+
+// ── toolkit ──
+document.title = `${S.name} · ${S.role}`;
+$("tk-sub").textContent = `${S.role.replace(/^./, c => c.toUpperCase())}. ${S.location || ""}`;
+$("tk").innerHTML = (S.skills || []).map(g => `<div><h3>${esc(g.group)}</h3><div class="chips">${g.items.map(i => `<i>${esc(i)}</i>`).join("")}</div></div>`).join("");
+
+// ── edit suite ──
+const E = window.EDITS || [], sv = $("sv"), FPS = 24;
+let ed = null, beat = -1, auto = true, inView = false;
+const pct = t => (t / ed.duration * 100) + "%";
+const tc = t => { const f = Math.floor(t * FPS); return [f / FPS / 3600, f / FPS / 60 % 60, f / FPS % 60, f % FPS].map(n => String(Math.floor(n)).padStart(2, "0")).join(":"); };
+const mmss = t => `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+$("s-tabs").insertAdjacentHTML("afterbegin", E.map((e, i) => `<button data-e="${i}">${esc(e.tab)}<span>${mmss(e.duration)}</span></button>`).join(""));
+
+function openEdit(i) {
+  ed = E[i]; beat = -1; document.querySelector(".suite").classList.toggle("wide", ed.shape === "16:9");
+  $("s-tabs").querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === i));
+  sv.src = `videos/${ed.video}.mp4`; sv.poster = `posters/${ed.video}.jpg`;
+  $("s-brief").innerHTML = ed.brief.map(b => `<i>${esc(b)}</i>`).join("");
+  const avg = ed.duration / ed.clips.length;
+  $("s-shots").textContent = `${ed.clips.length} shots · ${avg.toFixed(1)} s on average`;
+  $("s-stats").textContent = `${ed.clips.length} picture cuts · ${ed.captions.length} caption lines · ${ed.beats.length} beats · ${mmss(ed.duration)} at ${FPS} fps`;
+  let r = ""; for (let t = 0; t < ed.duration; t += ed.duration > 60 ? 10 : 5) r += `<span style="left:${pct(t)}">${mmss(t)}</span>`;
+  $("s-ruler").innerHTML = r;
+  $("s-beats").innerHTML = ed.beats.map((b, k) => `<b data-b="${k}" style="left:${pct(b.t0)};width:calc(${pct(b.t1 - b.t0)} - 2px)">${esc(b.name)}</b>`).join("");
+  $("s-v1").innerHTML = ed.clips.map(([a, b], k) => `<i style="left:${pct(a)};width:calc(${pct(b - a)} - 1px);background-image:url('edit/${ed.video}/c${k + 1}.jpg')"></i>`).join("");
+  $("s-cc").innerHTML = ed.captions.map(([a, b]) => `<i style="left:${pct(a)};width:calc(${pct(b - a)} - 2px)"></i>`).join("");
+  drawWave(); update(0);
+  if (inView && auto) sv.play().catch(() => {});
+}
+function drawWave() {
+  const c = $("s-wave"), w = c.clientWidth, h = c.clientHeight; if (!w) return;
+  const dpr = devicePixelRatio || 1; c.width = w * dpr; c.height = h * dpr;
+  const x = c.getContext("2d"); x.scale(dpr, dpr); x.fillStyle = "#6f86d6";
+  const n = ed.wave.length, step = Math.max(1, Math.floor(n / (w / 2.5)));
+  for (let i = 0; i < n; i += step) {
+    const v = Math.max(...ed.wave.slice(i, i + step)), bh = Math.max(1, v * (h - 8));
+    x.fillRect(i / n * w, (h - bh) / 2, 1.5, bh);
+  }
+}
+function update(t) {
+  if (!ed) return;
+  $("s-ph").style.left = pct(t); $("s-tc").textContent = tc(t);
+  const b = ed.beats.findIndex(x => t >= x.t0 && t < x.t1);
+  if (b !== beat && b >= 0) {
+    beat = b; const x = ed.beats[b];
+    $("s-beat").textContent = x.name; $("s-range").textContent = `${mmss(x.t0)}–${mmss(x.t1)}`;
+    $("s-notes").innerHTML = x.notes.map(n => `<li>${esc(n)}</li>`).join("");
+    $("s-beats").querySelectorAll("b").forEach((el, k) => el.classList.toggle("on", k === b));
+  }
+  const cap = ed.captions.findIndex(([a, z]) => t >= a && t < z);
+  $("s-air").textContent = cap >= 0 ? `“${ed.captions[cap][2]}”` : "…";
+  $("s-cc").querySelectorAll("i").forEach((el, k) => el.classList.toggle("on", k === cap));
+  const clip = ed.clips.findIndex(([a, z]) => t >= a && t < z);
+  $("s-v1").querySelectorAll("i").forEach((el, k) => el.classList.toggle("on", k === clip));
+}
+(function tick() { if (ed && !sv.paused) update(sv.currentTime); requestAnimationFrame(tick); })();
+sv.onseeked = () => update(sv.currentTime);
+sv.onended = () => { sv.currentTime = 0; sv.play(); };
+const sIcon = () => $("s-pi").innerHTML = sv.paused ? '<path d="M8 5v14l11-7z"/>' : '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+sv.onplay = sv.onpause = sIcon;
+const sToggle = () => { auto = false; sv.paused ? sv.play() : sv.pause(); };
+const SOFF = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>', SON = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const sSound = () => { sv.muted = !sv.muted; $("s-snd").innerHTML = sv.muted ? SOFF : SON; if (!sv.muted) { fv.muted = true; ui(); muteCards(); sv.play(); } };
+const seek = t => { sv.currentTime = Math.max(0, Math.min(ed.duration - .05, t)); update(sv.currentTime); };
+const goBeat = d => { const k = Math.max(0, Math.min(ed.beats.length - 1, (beat < 0 ? 0 : beat) + d)); seek(ed.beats[k].t0 + .01); };
+$("s-play").onclick = sToggle; sv.onclick = sToggle; $("s-snd").onclick = sSound;
+$("s-prev").onclick = () => goBeat(-1); $("s-next").onclick = () => goBeat(1);
+$("s-tabs").onclick = e => { const b = e.target.closest("button"); if (b) openEdit(+b.dataset.e); };
+
+// scrub: press and drag anywhere on the lanes; a click on a beat jumps to its start
+const lanes = $("s-lanes"); let drag = false;
+const fromX = e => { const r = lanes.getBoundingClientRect(); return (e.clientX - r.left) / r.width * ed.duration; };
+lanes.addEventListener("pointerdown", e => {
+  const b = e.target.closest("[data-b]");
+  if (b) { seek(ed.beats[+b.dataset.b].t0 + .01); return; }
+  drag = true; lanes.setPointerCapture(e.pointerId); seek(fromX(e));
+});
+lanes.addEventListener("pointermove", e => drag && seek(fromX(e)));
+lanes.addEventListener("pointerup", () => drag = false);
+
+const suiteObs = new IntersectionObserver(([e]) => {
+  inView = e.isIntersecting;
+  if (inView && auto) sv.play().catch(() => {}); else if (!inView) sv.pause();
+}, { threshold: .35 });
+suiteObs.observe(document.querySelector(".suite"));
+addEventListener("keydown", e => {
+  if (!inView || !ed || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === " " || k === "k") { e.preventDefault(); sToggle(); }
+  else if (k === "j") seek(sv.currentTime - 2);
+  else if (k === "l") seek(sv.currentTime + 2);
+  else if (k === "arrowleft") { e.preventDefault(); sv.pause(); seek(sv.currentTime - 1 / FPS); }
+  else if (k === "arrowright") { e.preventDefault(); sv.pause(); seek(sv.currentTime + 1 / FPS); }
+  else if (k === "m") goBeat(1);
+});
+addEventListener("resize", () => ed && drawWave());
+if (E.length) openEdit(0);
+}
+</script>
+</body>
+</html>
