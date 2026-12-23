@@ -7,7 +7,7 @@ window.SITE = {
   role: "AI visual creator & motion artist",
   location: "Based in India",
   // The big line under the first screen. Words between *stars* show in red.
-  tagline: "I create performance-driven video ads for *8–9 figure DTC brands*, with experience across campaigns backed by *$500K+* in ad spend. Combining powerful hooks, strategic pacing, and conversion-focused storytelling, I turn raw footage into creatives designed to drive results.",
+  tagline: "I create performance-driven video ads for *8–9 figure DTC brands*, with experience across campaigns backed by *$10M+* in ad spend. Combining powerful hooks, strategic pacing, and conversion-focused storytelling, I turn raw footage into creatives designed to drive results.",
   intro: "I'm Divas, an AI visual creator and motion artist. I cut scroll-stopping ads for direct-to-consumer brands: AI-animated stories, UGC, mascot ads and street formats. Every ad ships with several opening hooks, so the brand can test what stops the scroll.",
 
   // The toolkit section. Add or remove items freely.
