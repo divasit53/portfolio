@@ -200,13 +200,12 @@
   .contact h2 { font-size:clamp(48px,8vw,128px); }
   .contact p { color:var(--mut); margin-top:20px; }
   .c-acts { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin-top:36px; }
-  .contact .play { word-break:break-all; background:none; color:var(--ivory); border:1px solid currentColor; font-weight:600; }
-  .contact .play:hover { background:var(--ivory); color:var(--navy); }
-  .contact .book { padding:14px 32px; min-height:52px; }
+  .c-acts a { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:14px 28px; border-radius:999px; background:linear-gradient(90deg,#3df08a,#35d6f2); color:var(--navy); font-weight:700; text-decoration:none; word-break:break-all; transition:filter .2s; }
+  .c-acts a:hover { filter:brightness(1.12); }
+  .c-acts a[hidden] { display:none; }
+  .c-acts svg { width:20px; height:20px; fill:currentColor; flex:none; }
+  #soc { display:contents; }
   footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:24px max(5vw,16px); border-top:1px solid var(--line); color:var(--mut); font-size:14px; }
-  footer nav { display:flex; gap:20px; flex-wrap:wrap; }
-  footer a { text-decoration:none; display:inline-flex; align-items:center; gap:8px; min-height:32px; }
-  footer a svg { width:20px; height:20px; fill:currentColor; flex:none; } footer a:hover { color:var(--ivory); }
 
   @media (max-width:900px) {
     .hero { height:auto; min-height:0; display:block; }
@@ -313,9 +312,9 @@
 <section class="band contact" id="contact"><div class="inner">
   <h2 class="serif">Your product,<br><em>premiering soon.</em></h2>
   <p>Send a brief, a product link or just an idea.</p>
-  <div class="c-acts"><a class="book" target="_blank" rel="noopener" hidden>Connect Now</a><a class="play" id="mail"></a></div>
+  <div class="c-acts"><a class="book" target="_blank" rel="noopener" hidden>Connect Now</a><a id="mail"></a><span id="soc"></span></div>
 </div></section>
-<footer><span id="copy"></span><nav id="soc"></nav></footer>
+<footer><span id="copy"></span></footer>
 
 <script>
 {
