@@ -6,6 +6,8 @@ window.SITE = {
   name: "Divas Kushwaha",
   role: "AI visual creator & motion artist",
   location: "Based in India",
+  // The big line under the first screen. Words between *stars* show in red.
+  tagline: "I create performance-driven video ads for *8–9 figure DTC brands*, with experience across campaigns backed by *$500K+* in ad spend. Combining powerful hooks, strategic pacing, and conversion-focused storytelling, I turn raw footage into creatives designed to drive results.",
   intro: "I'm Divas, an AI visual creator and motion artist. I cut scroll-stopping ads for direct-to-consumer brands: AI-animated stories, UGC, mascot ads and street formats. Every ad ships with several opening hooks, so the brand can test what stops the scroll.",
 
   // The toolkit section. Add or remove items freely.
@@ -15,6 +17,8 @@ window.SITE = {
     { group: "Creative skills", items: ["Storytelling", "Color grading", "Typography & design", "Speed ramping"] },
     { group: "Editing", items: ["3D camera", "Motion graphics", "Audio mixing", "Rotoscoping"] }
   ],
+  // The green "Connect Now" buttons open this link. Leave it empty to hide them.
+  booking: "https://calendly.com/divasit52/30min",
   email: "divasit52@gmail.com",
   socials: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/divas-kushwaha-606504454" }
@@ -57,8 +61,12 @@ window.SITE = {
     // { video: "logo-reveal", title: "Logo Reveal", type: "Logo animation", brand: "Client name", shape: "16:9", poster: true, blurb: "One line about the piece." },
     { video: "drake-story", title: "Drake, by the Numbers", type: "Artist profile", shape: "9:16", poster: true,
       blurb: "A clean, white-space bio: Toronto roots, five Grammys, $400M net worth and an orbit of album covers." },
-    { video: "ipl-teams", title: "IPL Team Breakdown", type: "Tracking & infographics", shape: "16:9", poster: true,
-      blurb: "Team crests tracked to a presenter's face and hands, joined into a live network graphic." },
+    { video: "vanco-ai", title: "AI Demand Forecasting", type: "Product explainer", brand: "Vanco", shape: "16:9", poster: true,
+      blurb: "A software story told with a glowing India map, icon flows, animated charts and product screens." },
+    { video: "masterclass-intro", title: "Masterclass Intro", type: "Talking-head edit", shape: "16:9", poster: true,
+      blurb: "3D titles set behind the speaker, word-by-word captions and an animated profit-and-loss graph." },
+    { video: "watch-story", title: "The Watch Collection", type: "Talking-head edit", shape: "16:9", poster: true,
+      blurb: "A watch lover's story with kinetic captions, a name bar and big blue titles for the Patek Philippe reveal." },
     { video: "new-york-numbers", title: "New York in Numbers", type: "Travel explainer", shape: "16:9", poster: true,
       blurb: "Bridges, skyscrapers and Central Park with hand-drawn labels and stats animated into the scene." },
     { video: "football-tribute", title: "Football Tribute", type: "Cinematic edit", shape: "16:9", poster: true,

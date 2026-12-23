@@ -35,6 +35,12 @@
   .top .nm { font-family:"Bodoni Moda", Georgia, serif; font-size:24px; font-style:italic; text-decoration:none; }
   .top nav { display:flex; gap:28px; font-size:15px; }
   .top nav a { text-decoration:none; opacity:.8; } .top nav a:hover { opacity:1; }
+  .top { gap:28px; } .top nav { margin-left:auto; } .top .nm, .top nav a { white-space:nowrap; }
+  @media (max-width:1080px) { .top nav { display:none; } }
+  @media (max-width:480px) { .top { gap:12px; } .top .nm { font-size:21px; } .top .book { padding:8px 14px; font-size:15px; } }
+  .book { display:inline-flex; align-items:center; justify-content:center; background:linear-gradient(90deg,#3df08a,#35d6f2); color:var(--navy); border-radius:999px; padding:10px 22px; min-height:44px; font-weight:700; text-decoration:none; white-space:nowrap; transition:filter .2s; }
+  .book:hover { filter:brightness(1.12); }
+  .book[hidden] { display:none; }
   .stage { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(32px,6vw,96px); align-items:center; padding:0 max(5vw,16px); max-width:1340px; margin:0 auto; width:100%; min-height:0; }
   .now { display:inline-flex; align-items:center; gap:10px; font-size:14px; color:var(--mut); }
   .now i { width:8px; height:8px; border-radius:50%; background:var(--red); animation:pulse 1.6s infinite; }
@@ -69,6 +75,11 @@
   .strip img { width:100%; aspect-ratio:9/12; object-fit:cover; border-radius:8px; display:block; background:#000; }
   .strip button.on img { box-shadow:0 0 0 2px var(--ivory); }
   .strip span { display:block; font-size:12px; margin-top:6px; line-height:1.3; }
+
+  /* tagline band */
+  .state { border-block:1px solid var(--line); background:#0a0f27; }
+  .state p { font-size:clamp(23px,2.9vw,42px); line-height:1.35; letter-spacing:-.01em; max-width:1080px; text-wrap:pretty; }
+  .state em { font-style:italic; color:#ff6b74; white-space:nowrap; }
 
   /* programme */
   .head { display:flex; justify-content:space-between; align-items:end; flex-wrap:wrap; gap:16px; margin-bottom:40px; }
@@ -185,13 +196,17 @@
   .tk .chips i { font-size:15px; padding:8px 15px; background:rgba(244,239,228,.05); }
   .tk .chips i:hover { border-color:var(--ivory); }
 
-  .contact { text-align:center; }
+  .contact { text-align:center; background:linear-gradient(160deg,var(--navy),#073544); }
   .contact h2 { font-size:clamp(48px,8vw,128px); }
   .contact p { color:var(--mut); margin-top:20px; }
-  .contact .play { margin-top:36px; word-break:break-all; }
+  .c-acts { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin-top:36px; }
+  .contact .play { word-break:break-all; background:none; color:var(--ivory); border:1px solid currentColor; font-weight:600; }
+  .contact .play:hover { background:var(--ivory); color:var(--navy); }
+  .contact .book { padding:14px 32px; min-height:52px; }
   footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:24px max(5vw,16px); border-top:1px solid var(--line); color:var(--mut); font-size:14px; }
   footer nav { display:flex; gap:20px; flex-wrap:wrap; }
-  footer a { text-decoration:none; } footer a:hover { color:var(--ivory); }
+  footer a { text-decoration:none; display:inline-flex; align-items:center; gap:8px; min-height:32px; }
+  footer a svg { width:20px; height:20px; fill:currentColor; flex:none; } footer a:hover { color:var(--ivory); }
 
   @media (max-width:900px) {
     .hero { height:auto; min-height:0; display:block; }
@@ -215,7 +230,7 @@
 <body>
 <header class="hero" id="top">
   <div class="bg" id="bg"></div>
-  <div class="top"><a class="nm" id="nm" href="#top"></a><nav><a href="#programme">Programme</a><a href="#motion">Motion graphics</a><a href="#edit">In the edit</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a></nav></div>
+  <div class="top"><a class="nm" id="nm" href="#top"></a><nav><a href="#programme">Programme</a><a href="#motion">Motion graphics</a><a href="#edit">In the edit</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a></nav><a class="book" target="_blank" rel="noopener" hidden>Connect Now</a></div>
   <div class="stage">
     <div>
       <span class="now"><i></i>Now showing</span>
@@ -233,8 +248,10 @@
   <div class="strip" id="strip"></div>
 </header>
 
+<section class="band state" id="statement"><div class="inner"><p class="serif" id="tagline"></p></div></section>
+
 <section class="band" id="programme"><div class="inner">
-  <div class="head"><h2 class="serif">AiVideo</em></h2><p id="progtxt"></p></div>
+  <div class="head"><h2 class="serif">DTC Ai Video</h2><p id="progtxt"></p></div>
   <div class="mg ai" id="prog"></div>
 </div></section>
 
@@ -296,7 +313,7 @@
 <section class="band contact" id="contact"><div class="inner">
   <h2 class="serif">Your product,<br><em>premiering soon.</em></h2>
   <p>Send a brief, a product link or just an idea.</p>
-  <a class="play" id="mail"></a>
+  <div class="c-acts"><a class="book" target="_blank" rel="noopener" hidden>Connect Now</a><a class="play" id="mail"></a></div>
 </div></section>
 <footer><span id="copy"></span><nav id="soc"></nav></footer>
 
@@ -312,11 +329,15 @@ const list = S.projects, types = new Set(list.map(p => p.type));
 // text
 $("nm").textContent = S.name;
 $("lead").textContent = S.intro;
+$("tagline").innerHTML = esc(S.tagline || "").replace(/\*(.+?)\*/g, "<em>$1</em>"); // *words* are highlighted
+$("statement").hidden = !S.tagline;
 $("progtxt").textContent = `${list.length} short films in ${types.size} formats. Each one is cut for the phone and built around its first three seconds.`;
 $("svcs").innerHTML = S.services.map(s => `<div><b>${esc(s.title)}</b><p>${esc(s.text)}</p></div>`).join("");
+document.querySelectorAll(".book").forEach(b => { b.hidden = !S.booking; b.href = S.booking || ""; });
 $("mail").textContent = S.email; $("mail").href = "mailto:" + S.email;
 $("copy").textContent = `© ${new Date().getFullYear()} ${S.name}`;
-$("soc").innerHTML = S.socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join("");
+const ICONS = { linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8 19H5V9.5h3zM6.5 8.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zM19 19h-3v-4.6c0-1.2-.4-2-1.5-2-.9 0-1.5.7-1.5 1.7V19h-3V9.5h3v1.2c.5-.8 1.400-1.400 2.700-1.400 2 0 3.300 1.300 3.300 4z"/></svg>' };
+$("soc").innerHTML = S.socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${ICONS[s.label.toLowerCase()] || ""}${esc(s.label)}</a>`).join("");
 
 $("strip").innerHTML = list.map((p, i) => `<button data-i="${i}"><img src="${img(p)}" alt="" loading="lazy"><span>${esc(p.title)}</span></button>`).join("");
 // video cards, shared by the programme and motion graphics sections
